@@ -1,0 +1,297 @@
+/* PatentTrack - CodeCrew | CSE326 */
+
+:root {
+  /* main palette */
+  --dusty-rose: #cc8b86ff;
+  --linen: #f9eae1ff;
+  --smoky-rose: #7d4f50ff;
+  --pale-oak: #d1be9cff;
+  --taupe: #aa998fff;
+
+  /* extra shades I added so text stays readable */
+  --plum-dark: #3a2526;   /* header, footer, table heads, body text */
+  --panel: #fcf4ee;       /* lighter linen for cards and tables */
+  --line: #dcc9bb;        /* borders */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--plum-dark);
+  background-color: var(--pale-oak);
+  /* light grid so it looks like drawing paper */
+  background-image:
+    linear-gradient(rgba(125, 79, 80, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 79, 80, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+
+
+/* HEADER */
+
+header {
+  background-color: var(--plum-dark);
+  background-image:
+    linear-gradient(rgba(204, 139, 134, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 139, 134, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--linen);
+  padding: 40px 5% 32px;
+  border-bottom: 4px solid var(--dusty-rose);
+}
+header h1 { font-size: 2.4rem; letter-spacing: 1px; line-height: 1.1; }
+/* little underline bar under the title */
+header h1::after { content: ""; display: block; width: 72px; height: 3px; background-color: var(--dusty-rose); margin-top: 12px; }
+header p { color: var(--dusty-rose); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; margin: 12px 0 0; }
+
+/* logo: notes icon in front of the site name.
+   it's an inline svg so we don't need a separate image file */
+header h1::before {
+  content: "";
+  display: inline-block;
+  width: 46px;
+  height: 46px;
+  margin-right: 14px;
+  vertical-align: -9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f9eae1'/%3E%3Cstop offset='0.5' stop-color='%23e3b3ac'/%3E%3Cstop offset='1' stop-color='%23cc8b86'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M14 3H40L54 17V61H14Z' fill='url(%23g)'/%3E%3Cpath d='M40 3V17H54Z' fill='%23d1be9c'/%3E%3Cline x1='24' y1='28' x2='24' y2='50' stroke='%233a2526' stroke-width='1.6'/%3E%3Ccircle cx='24' cy='28' r='3.2' fill='%233a2526'/%3E%3Ccircle cx='24' cy='39' r='3.2' fill='%233a2526'/%3E%3Ccircle cx='24' cy='50' r='3.2' fill='none' stroke='%233a2526' stroke-width='1.8'/%3E%3Crect x='31' y='26.5' width='16' height='3' rx='1.5' fill='%233a2526'/%3E%3Crect x='31' y='37.5' width='12' height='3' rx='1.5' fill='%233a2526'/%3E%3Crect x='31' y='48.5' width='14' height='3' rx='1.5' fill='%233a2526' fill-opacity='0.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+
+/* NAV */
+
+nav {
+  background-color: var(--smoky-rose);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: sticky;   /* stays at the top while scrolling */
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 4px 14px rgba(58, 37, 38, 0.3);
+}
+nav a {
+  color: var(--linen);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 16px 24px;
+  border-bottom: 3px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+nav a:hover, nav a:focus { background-color: var(--plum-dark); border-bottom-color: var(--dusty-rose); }
+/* highlights the page you're currently on */
+nav a[aria-current] { background-color: var(--plum-dark); border-bottom-color: var(--dusty-rose); color: var(--dusty-rose); }
+
+/* skip link: hidden off-screen until someone tabs to it */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background-color: var(--panel); padding: 8px; z-index: 10; }
+
+
+/* MAIN LAYOUT - each section looks like a certificate */
+
+main { width: 92%; max-width: 1200px; margin: 32px auto; }
+
+section {
+  background-color: var(--linen);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--smoky-rose);
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 28px rgba(58, 37, 38, 0.15);
+  /* thin inner frame, gives the certificate look */
+  outline: 1px solid var(--taupe);
+  outline-offset: -10px;
+}
+
+h2 {
+  font-size: 1.55rem;
+  color: var(--plum-dark);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--dusty-rose);
+}
+h2::before { content: "\00A7"; color: var(--smoky-rose); margin-right: 10px; }   /* the § sign */
+h3 { font-size: 1.15rem; margin: 16px 0 6px; color: var(--smoky-rose); }
+p { margin-bottom: 10px; }
+ul, ol, dl { margin-left: 20px; margin-bottom: 10px; }
+dt { font-weight: 700; margin-top: 6px; color: var(--plum-dark); }
+a { color: var(--smoky-rose); font-weight: 600; text-decoration-color: var(--dusty-rose); text-underline-offset: 3px; }
+a:hover { color: var(--plum-dark); background-color: var(--dusty-rose); }
+abbr { text-decoration: underline dotted var(--smoky-rose); }
+blockquote { border-left: 4px solid var(--dusty-rose); padding-left: 14px; margin-bottom: 10px; font-style: italic; }
+mark { background-color: var(--dusty-rose); color: var(--plum-dark); padding: 1px 8px; border-radius: 3px; font-weight: 700; }
+
+
+/* GRIDS AND CARDS */
+
+.stats  { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+.people { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+.card {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--dusty-rose);
+  border-radius: 4px;
+  padding: 18px;
+  margin: 0;
+  box-shadow: 0 3px 10px rgba(58, 37, 38, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s, border-top-color 0.3s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 22px rgba(58, 37, 38, 0.22); border-top-color: var(--smoky-rose); }
+.big { font-family: Georgia, serif; font-size: 2.8rem; font-weight: 700; line-height: 1.1; margin-bottom: 4px; color: var(--smoky-rose); }
+
+
+/* filing stages (the row of steps) */
+
+.pipeline { display: flex; flex-direction: row; justify-content: space-between; margin-left: 0; gap: 8px; list-style: none; }
+.pipeline li {
+  display: flex;
+  justify-content: center;
+  width: 16%;
+  text-align: center;
+  font-size: 0.9rem;
+  background-color: var(--panel);
+  border: 1px dashed var(--taupe);
+  border-radius: 4px;
+  padding: 10px 4px;
+}
+/* finished steps get a tick */
+.pipeline li.done { background-color: var(--smoky-rose); color: var(--linen); border: 1px solid var(--smoky-rose); }
+.pipeline li.done::before { content: "\2714"; margin-right: 6px; color: var(--linen); }
+/* the step we're on right now gets a dot */
+.pipeline li.now { background-color: var(--dusty-rose); color: var(--plum-dark); border: 2px solid var(--smoky-rose); font-weight: 700; box-shadow: 0 4px 10px rgba(125, 79, 80, 0.4); }
+.pipeline li.now::before { content: "\25CF"; margin-right: 6px; color: var(--smoky-rose); }
+
+
+/* STATUS TAGS */
+
+.tag { padding: 3px 12px; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; background-color: var(--smoky-rose); white-space: nowrap; }
+.granted { background-color: #4a6b3f; }
+.exam    { background-color: #54627f; }
+.filed   { background-color: var(--smoky-rose); }
+.pub     { background-color: #6d4c7d; }
+.draft   { background-color: #6b625c; }
+
+
+/* deadlines. each one has an icon and bold text too, so it isn't
+   only colour telling you how urgent it is */
+.critical { color: #a82a1c; font-weight: 700; animation: pulse 1.6s infinite; }
+.critical::before { content: "\26A0  "; }
+.soon { color: #8a4b08; font-weight: 700; }
+.soon::before { content: "\23F3  "; }
+.safe { color: #3f6b2f; font-weight: 600; }
+.safe::before { content: "\2714  "; }
+
+@keyframes pulse {
+  0%   { background-color: transparent; }
+  50%  { background-color: #f3c6c0; }
+  100% { background-color: transparent; }
+}
+
+
+/* TABLES */
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 10px; background-color: var(--panel); border: 1px solid var(--line); }
+th, td { border-bottom: 1px solid var(--line); padding: 11px 12px; text-align: left; }
+th { background-color: var(--plum-dark); color: var(--linen); border-bottom: 3px solid var(--dusty-rose); font-weight: 600; letter-spacing: 0.5px; }
+caption { font-weight: 700; text-align: left; padding: 4px 0 10px; color: var(--smoky-rose); }
+tbody tr:nth-child(even) { background-color: rgba(204, 139, 134, 0.12); }   /* zebra rows */
+tbody tr:hover { background-color: rgba(204, 139, 134, 0.3); }
+tfoot td { font-weight: 700; background-color: var(--pale-oak); border-top: 2px solid var(--plum-dark); border-bottom: none; }
+progress { width: 100%; accent-color: var(--smoky-rose); }
+figure { margin-bottom: 10px; }
+figcaption { font-weight: 700; color: var(--plum-dark); }
+
+
+/* PAGINATION */
+
+.pager { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 8px 0 16px; align-items: center; }
+.pager a { display: block; padding: 6px 12px; border: 1px solid var(--taupe); border-radius: 4px; background-color: var(--panel); text-decoration: none; }
+.pager a[aria-current] { background-color: var(--smoky-rose); color: var(--linen); border-color: var(--plum-dark); }
+
+/* the pager is also inside a <nav>, so undo the main nav bar styles here */
+section nav { background-color: transparent; position: static; box-shadow: none; display: block; }
+section nav a { text-transform: none; letter-spacing: 0; font-size: 1rem; padding: 6px 12px; border-bottom: 1px solid var(--taupe); }
+
+
+/* FORMS */
+
+label { display: block; margin-top: 12px; font-weight: 600; color: var(--plum-dark); }
+fieldset { background-color: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px; margin-top: 18px; }
+legend { font-weight: 700; padding: 3px 14px; background-color: var(--smoky-rose); color: var(--linen); border-radius: 999px; letter-spacing: 0.5px; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--taupe);
+  border-radius: 4px;
+  font-size: 1rem;
+  background-color: #fffaf6;
+  color: var(--plum-dark);
+}
+/* radios and checkboxes shouldn't stretch to full width */
+input[type="radio"], input[type="checkbox"] { width: auto; accent-color: var(--smoky-rose); }
+input:focus, select:focus, textarea:focus { border-color: var(--smoky-rose); box-shadow: 0 0 0 3px var(--dusty-rose); outline: none; }
+input[readonly] { background-color: var(--pale-oak); }
+
+button, input[type="submit"], input[type="reset"] {
+  width: auto;
+  margin: 18px 10px 0 0;
+  padding: 11px 28px;
+  border: 1px solid var(--plum-dark);
+  border-bottom: 3px solid var(--dusty-rose);
+  border-radius: 4px;
+  background-color: var(--smoky-rose);
+  color: var(--linen);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+/* reset button is plain so it doesn't compete with submit */
+input[type="reset"] { background-color: transparent; color: var(--plum-dark); border-color: var(--smoky-rose); }
+button:hover, input[type="submit"]:hover { background-color: var(--dusty-rose); color: var(--plum-dark); transform: translateY(-2px); }
+input[type="reset"]:hover { background-color: var(--pale-oak); transform: translateY(-2px); }
+
+
+/* FOOTER */
+
+footer { background-color: var(--plum-dark); color: var(--pale-oak); padding: 28px 5%; text-align: center; border-top: 4px solid var(--dusty-rose); }
+footer address { font-style: normal; color: var(--dusty-rose); letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; }
+
+
+/* for people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .critical { animation: none; }
+  .card, button, input[type="submit"], input[type="reset"], nav a { transition: none; }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .people { grid-template-columns: 1fr; }
+  .pipeline { flex-direction: column; }
+  .pipeline li { width: 100%; justify-content: flex-start; text-align: left; }
+  table { font-size: 0.8rem; }
+  th, td { padding: 6px; }
+  section { padding: 20px; }
+  nav a { padding: 12px 14px; }
+}
+
+@media (max-width: 480px) {
+  .stats { grid-template-columns: 1fr; }
+  header h1 { font-size: 1.7rem; }
+  header h1::before { width: 36px; height: 36px; margin-right: 10px; vertical-align: -6px; }
+}

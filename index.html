@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PatentTrack: patent portfolio management interface by team CodeCrew.">
+  <title>Dashboard | PatentTrack</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="logo-document-icon-rose.svg">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <h1>PatentTrack</h1>
+    <p>Patent Portfolio Management System</p>
+  </header>
+  <nav aria-label="Main Navigation">
+    <a href="index.html" aria-current="page">Dashboard</a>
+    <a href="patents.html">Patents</a>
+    <a href="deadlines.html">Deadlines</a>
+    <a href="add.html">Add patent</a>
+  </nav>
+  <main id="main">
+    <section id="summary">
+      <h2>Portfolio at a glance</h2>
+      <p>PatentTrack manages <strong>12,480 patents</strong> filed by 3,860 inventors across 5 jurisdictions.</p>
+      <div class="stats">
+        <div class="card"><p class="big">12,480</p><p>Patents tracked</p></div>
+        <div class="card"><p class="big">6,240</p><p>Granted</p></div>
+        <div class="card"><p class="big">2,310</p><p>Under examination</p></div>
+        <div class="card"><p class="big">486</p><p>Deadlines in next 90 days</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Filing stages: where is PPM-10246?</h2>
+      <p>Every patent moves through the same stages. As a featured example, <mark>Published</mark> is the current stage for <a href="patents.html#records">PPM-10246</a>.</p>
+      <ol class="pipeline">
+        <li class="done">Drafting</li>
+        <li class="done">Filed</li>
+        <li class="now">Published</li>
+        <li>Examination</li>
+        <li>Granted</li>
+        <li>Renewal</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Status and jurisdictions</h2>
+      <h3>Patents by stage (12,480 in total)</h3>
+      <svg width="100%" height="170" viewBox="0 0 400 170" role="img" aria-label="Bar chart of patents by stage">
+        <line x1="10" y1="120" x2="390" y2="120" stroke="#3a2526" />
+        <rect x="20" y="106" width="60" height="14" fill="#6b625c"></rect>
+        <rect x="95" y="89" width="60" height="31" fill="#7d4f50"></rect>
+        <rect x="170" y="102" width="60" height="18" fill="#6d4c7d"></rect>
+        <rect x="245" y="83" width="60" height="37" fill="#54627f"></rect>
+        <rect x="320" y="20" width="60" height="100" fill="#4a6b3f"></rect>
+        <text x="30" y="140" font-size="12">Drafting</text>
+        <text x="115" y="140" font-size="12">Filed</text>
+        <text x="175" y="140" font-size="12">Published</text>
+        <text x="250" y="140" font-size="12">Examination</text>
+        <text x="330" y="140" font-size="12">Granted</text>
+        <text x="32" y="100" font-size="13">860</text>
+        <text x="104" y="83" font-size="13">1,920</text>
+        <text x="178" y="96" font-size="13">1,150</text>
+        <text x="253" y="77" font-size="13">2,310</text>
+        <text x="328" y="14" font-size="13">6,240</text>
+      </svg>
+      <h3>Jurisdiction coverage (patents per region)</h3>
+      <svg width="100%" height="120" viewBox="0 0 400 120" role="img" aria-label="Patent counts by jurisdiction">
+        <rect x="10" y="10" width="120" height="40" fill="#4a6b3f"></rect>
+        <rect x="140" y="10" width="120" height="40" fill="#7d4f50"></rect>
+        <rect x="270" y="10" width="120" height="40" fill="#7d4f50"></rect>
+        <rect x="10" y="65" width="120" height="40" fill="#6d4c7d"></rect>
+        <rect x="140" y="65" width="120" height="40" fill="#aa998fff"></rect>
+        <rect x="270" y="65" width="120" height="40" fill="#aa998fff"></rect>
+        <text x="20" y="35" font-size="13" fill="#fff">IN: 8,940</text>
+        <text x="150" y="35" font-size="13" fill="#fff">US: 2,150</text>
+        <text x="280" y="35" font-size="13" fill="#fff">EP: 1,380</text>
+        <text x="20" y="90" font-size="13" fill="#fff">PCT: 1,020</text>
+        <text x="150" y="90" font-size="13" fill="#3a2526">JP: 410 planned</text>
+        <text x="280" y="90" font-size="13" fill="#3a2526">CN: 360 planned</text>
+      </svg>
+      <p><small>A patent can be filed in more than one jurisdiction, so regional counts add up to more than 12,480.</small></p>
+    </section>
+    <section>
+      <h2>Next deadlines</h2>
+      <table>
+        <caption>Nearest actions out of 486 due in the next 90 days (full list on the <a href="deadlines.html">Deadlines</a> page)</caption>
+        <thead><tr><th>Patent</th><th>Action</th><th>Due</th><th>Urgency</th></tr></thead>
+        <tbody>
+          <tr><td>PPM-07305</td><td>Reply to examination report</td><td>05 Dec 2026</td><td class="critical">Critical</td></tr>
+          <tr><td>PPM-09871</td><td>Convert provisional to complete</td><td>20 Jan 2027</td><td class="soon">Soon</td></tr>
+          <tr><td>PPM-10246</td><td>Enter PCT national phase</td><td>30 Jun 2027</td><td class="safe">On track</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer>
+    <address>Team CodeCrew</address>
+    <p><small>&copy; 2026 PatentTrack. Sample data only.</small></p>
+  </footer>
+</body>
+</html>
